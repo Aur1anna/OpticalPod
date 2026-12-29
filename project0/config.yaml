@@ -1,0 +1,21 @@
+camera:
+  rtsp_url: "rtsp://192.168.144.51:8554/video1"
+
+serial:
+  port: "COM5"       # 上位机实际连接的COM口
+  baudrate: 115200
+
+tracker:
+  resize_scale: 0.3
+  # HSV 颜色阈值（以红色为例）
+  lower_hsv: [0, 150, 100]
+  upper_hsv: [7, 255, 255]
+  min_area: 200      # 过滤掉太小的噪点  
+  dead_zone: 5       # 死区像素：目标移动小于5像素时不更新指令，防止电机抖动
+  alpha: 0.5         # 平滑滤波系数 (0~1)，越小越平滑
+
+control:  
+  # 卡尔曼滤波参数
+  enable_kalman: True
+  tx_frequency_hz: 30       # 指令下发频率（Hz），30Hz 对应 33ms 一次
+  lost_predict_timeout_s: 1.0 # 目标丢失后，允许卡尔曼滤波盲猜的秒数
